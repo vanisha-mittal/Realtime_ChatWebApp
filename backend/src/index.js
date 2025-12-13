@@ -10,7 +10,6 @@ import { app , server} from "./lib/socket.js";
 import path from "path";
 
 dotenv.config();
-app
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
