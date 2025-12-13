@@ -2,4 +2,24 @@
 @plugin "daisyui"{
   themes: all;
 }
-    
+
+@font-face {
+  font-family: "roba";
+  src: url("/Roba-4n2zl.woff") format("woff");
+
+}
+@font-face {
+  font-family: "agile";
+  src: url("/Agile-BF64f2f6698dc76.woff") format("woff");
+
+}
+@font-face {
+  font-family: "ciguatera";
+  src: url("/Ciguatera.woff") format("woff");
+
+}
+@font-face {
+  font-family: "share";
+  src: url("/Share-Bold.woff") format("woff");
+
+}

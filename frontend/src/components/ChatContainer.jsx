@@ -12,12 +12,13 @@ const ChatContainer = () => {
     const messageEndRef = useRef(null);
 
     useEffect(() => {
+        if (!selectedUser) return;
         getMessages(selectedUser._id);
         subscribeToMessages();
 
         return () => unsubscribeFromMessages();
 
-    }, [selectedUser._id, getMessages, subscribeToMessages, unsubscribeFromMessages])
+    }, [selectedUser, getMessages, subscribeToMessages, unsubscribeFromMessages])
 
     useEffect(() => {
         if (messageEndRef.current) {
@@ -58,6 +59,11 @@ const ChatContainer = () => {
             </div>
         );
     }
+
+    if (!selectedUser) {
+  return <NoChatSelected />;
+}
+
 
     return (
         <div className='flex-1 flex flex-col overflow-auto'>

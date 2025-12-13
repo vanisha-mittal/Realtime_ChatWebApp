@@ -5,20 +5,20 @@ import { Users } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 
 const Sidebar = () => {
-    const{ getUsers, users, selectedUser, setSelectedUser,isUserLoading}= useChatStore();
-    const {onlineUsers}= useAuthStore();
-    const [showOnlineOnly, setShowOnlineOnly] = useState(false);
+  const { getUsers, users, selectedUser, setSelectedUser, isUserLoading } = useChatStore();
+  const { onlineUsers } = useAuthStore();
+  const [showOnlineOnly, setShowOnlineOnly] = useState(false);
 
 
-    useEffect(()=>{
-        getUsers()
-    },[getUsers])
+  useEffect(() => {
+    getUsers()
+  }, [getUsers])
 
-     const filteredUsers = showOnlineOnly
+  const filteredUsers = showOnlineOnly
     ? users.filter((user) => onlineUsers.includes(user._id))
     : users;
 
-    if(isUserLoading) return <SidebarSkeleton/>
+  if (isUserLoading) return <SidebarSkeleton />
   return (
     <aside className="h-full w-20 lg:w-72 border-r border-base-300 flex flex-col transition-all duration-200">
       <div className="border-b border-base-300 w-full p-5">
@@ -40,11 +40,11 @@ const Sidebar = () => {
           </label>
           <span className="text-xs text-zinc-500">({onlineUsers.length - 1} online)</span>
         </div>
-       </div>
+      </div>
 
 
 
-         <div className="overflow-y-auto w-full py-3">
+      <div className="overflow-y-auto w-full py-3">
         {filteredUsers.map((user) => (
           <button
             key={user._id}
@@ -76,6 +76,12 @@ const Sidebar = () => {
                 {onlineUsers.includes(user._id) ? "Online" : "Offline"}
               </div>
             </div>
+
+            {user.unreadCount > 0 && (
+              <span className="ml-auto bg-primary text-white text-xs font-medium px-2 py-0.5 rounded-full">
+                {user.unreadCount}
+              </span>
+            )}
           </button>
         ))}
 
