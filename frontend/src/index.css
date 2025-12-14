@@ -23,3 +23,13 @@
   src: url("/Share-Bold.woff") format("woff");
 
 }
+@font-face {
+  font-family: "basteleur";
+  src: url("/Basteleur\ Bold.woff") format("woff");
+
+}
+@font-face {
+  font-family: "bitterbrush";
+  src: url("/Bitterbrush\ DEMO.woff") format("woff");
+
+}
